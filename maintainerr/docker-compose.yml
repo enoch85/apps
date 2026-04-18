@@ -10,7 +10,7 @@ services:
       - "PUID=${ID}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
-    image: "jorenn92/maintainerr:latest"
+    image: "maintainerr/maintainerr:latest"
     restart: "${RESTARTAPP}"
     networks:
       - ${DOCKERNETWORK}
@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.maintainerr-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.maintainerr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.maintainerr-rtr.service=maintainerr-svc"
-      - "traefik.http.services.maintainerr-svc.loadbalancer.server.port=8154"
+      - "traefik.http.services.maintainerr-svc.loadbalancer.server.port=6246"
 networks:
   proxy:
     driver: bridge
